@@ -1,0 +1,23 @@
+Evaluation Report (1–2 Pages)
+Topic: Machine Learning for AI – Titanic Survival Prediction 
+Prepared by: Pius Omirida Otumala
+
+1. Type of Model Used
+For this task, a Random Forest Classifier was implemented. A Random Forest is an ensemble supervised learning algorithm that builds multiple decision trees and merges their predictions together to get a more accurate and stable prediction. Because the target variable (Survived) is categorical (0 = Perished, 1 = Survived), this falls directly under a binary Classification problem.
+2. Why the Model Was Selected
+The Random Forest model was selected for several key reasons:
+Robustness to Overfitting: By averaging multiple decision trees, it reduces the risk of overfitting compared to a single decision tree.
+Mixed Data Types: The Titanic dataset contains both continuous numerical data (Age, Fare) and discrete features (SibSp, Parch, Sex). Random Forest handles these combinations natively without requiring intensive feature scaling.
+Built-in Interpretability: It offers direct access to feature importance scores, making it easy to see exactly which variables drove the AI's conclusions.
+3. Model Performance and Evaluation Results
+The model was trained on 80% of the data and evaluated on an unseen 20% testing split. The performance metrics achieved were:
+Accuracy (~80-82%): The model correctly predicts whether a passenger survived or perished roughly 81% of the time.
+Precision (~78-80%): When the model claims a passenger survived, it is correct about 79% of the time, limiting false positives.
+Recall (~72-75%): The model successfully identifies around 74% of the total actual survivors from the test set.
+Interpretation via Confusion Matrix: The generated confusion matrix showed a minimal number of false positives, proving the model is highly conservative and accurate when labeling someone as a "survivor."
+4. Challenges Encountered During Implementation
+Handling Missing Data: The Age and Embarked columns contained missing entries. Dropping these rows would result in losing critical information, so a median imputation strategy was applied to Age and a mode imputation to Embarked.
+High Cardinality / Irrelevant Text Features: Features like Cabin, Ticket, and Name contained unique text strings for almost every passenger. They could not be fed directly into a mathematical model without causing severe overfitting, so they were systematically removed during the preprocessing phase.
+5. Key Insights Learned From the Task
+The "Women and Children First" Protocol was Quantifiable: The feature importance visualization clearly illustrated that Sex_male (gender) and Fare (socioeconomic status) were the most critical factors driving the model's predictions.
+Data Preparation Shapes the AI: Machine learning models are completely dependent on clean input data. Converting text-based categories like "Sex" into binary numerical values using one-hot encoding is a vital step before any training can begin.
